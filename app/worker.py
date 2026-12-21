@@ -28,5 +28,5 @@ async def main():
                     await asyncio.sleep(12)
                     print(f"Processed: {order['quantity']} x {order['product']}")
 
-== "__main__":
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
