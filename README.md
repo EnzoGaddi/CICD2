@@ -1,5 +1,4 @@
-# CICD2
-Labs from 7 to 9 
+## Lab 7
 
 1. What is the difference between a producer, a queue and a consumer?
 A producer creates and sends messages (here, the FastAPI app). A queue stores them in RabbitMQ until they can be handled. A consumer receives and processes them (the worker).
@@ -27,3 +26,21 @@ RabbitMQ requeued the order and delivered it to another worker. It can't tell wh
 
 9. In your own words, what does an event loop do while an async function is awaiting a network operation?
 It sets that function aside and runs other tasks that are ready. When the network response arrives, it resumes the function where it left off.
+
+
+## Lab 8
+
+1. What is the difference between two consumers sharing one queue and two subscriber queues bound to a fanout exchange?
+Two consumers on one queue compete, so each message goes to only one of them. With two queues bound to a fanout exchange, each queue gets its own copy, so both services receive every message.
+
+2. When Analytics was stopped, what happened to its Ready count and to Notification processing?
+The Ready count on lab8.analytics increased as messages built up with no consumer. Notification kept processing normally, because its queue is independent.
+
+3. What is the difference between order.* and order.#? Give an example that matches one but not the other.
+`*` matches exactly one word, while `#` matches zero or more words. For example, `order.created.eu` matches `order.#` but not `order.*`.
+
+4. Why did the event_listener.py program work for different queues without new Python code?
+The queue name is passed in as a setting (a command-line argument or environment variable) instead of being hard-coded, so the same script can listen to any queue. Routing is decided by the exchanges and bindings in RabbitMQ, not by the listener.
+
+5. What is a poison message, and why does dead lettering require a configured route?
+A poison message is one that always fails processing, so if it keeps getting requeued it blocks the queue. Dead lettering only moves it somewhere else if a dead-letter exchange (and a queue bound to it) has been configured; otherwise a rejected message is simply dropped.
